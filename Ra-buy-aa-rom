@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Mood Journal</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap');
+        
+        .space-bg {
+            background: linear-gradient(135deg, #0c0c1e 0%, #1a1a3e 25%, #2d1b69 50%, #1a1a3e 75%, #0c0c1e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .floating-planet {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+            animation: float 6s ease-in-out infinite;
+            top: 20%;
+            right: 10%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .journal-container {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cosmic-textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            color: #e0e0ff;
+            font-family: 'Space Mono', monospace;
+            transition: all 0.3s ease;
+        }
+        
+        .cosmic-textarea:focus {
+            border-color: rgba(100, 200, 255, 0.8);
+            box-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+            outline: none;
+        }
+        
+        .cosmic-textarea::placeholder {
+            color: rgba(224, 224, 255, 0.5);
+        }
+        
+        .delete-btn {
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+            border: none;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .delete-btn:hover {
+            background: linear-gradient(45deg, #ff3742, #ff2f3a);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4);
+        }
+        
+        .delete-btn:active {
+            transform: translateY(0);
+        }
+        
+        .blackhole-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        .blackhole {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, transparent 30%, #000 35%, #1a1a1a 50%, #000 80%);
+            animation: blackhole-spin 2s linear infinite;
+            position: relative;
+            box-shadow: 
+                0 0 50px rgba(0, 0, 0, 0.8),
+                inset 0 0 50px rgba(255, 255, 255, 0.1);
+        }
+        
+        .blackhole::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 100, 100, 0.3), transparent, rgba(100, 100, 255, 0.3), transparent);
+            animation: blackhole-spin 1s linear infinite reverse;
+        }
+        
+        @keyframes blackhole-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .smoke {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: smoke-rise 3s ease-out infinite;
+        }
+        
+        @keyframes smoke-rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .text-sucked {
+            animation: suck-into-blackhole 2s ease-in forwards;
+        }
+        
+        @keyframes suck-into-blackhole {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(0.8) rotate(180deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .fade-out {
+            animation: fadeOut 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        .cosmic-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #64c8ff, #a8e6cf, #ffd93d, #ff6b9d);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: cosmic-glow 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(100, 200, 255, 0.5);
+        }
+        
+        @keyframes cosmic-glow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .entry-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(100, 200, 255, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            color: #e0e0ff;
+            font-family: 'Space Mono', monospace;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .entry-item:hover {
+            border-color: rgba(100, 200, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(100, 200, 255, 0.1);
+        }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .entry-timestamp {
+            font-size: 0.75rem;
+            color: rgba(224, 224, 255, 0.6);
+        }
+        
+        .delete-single-btn {
+            background: rgba(255, 71, 87, 0.2);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            color: #ff4757;
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+        
+        .delete-single-btn:hover {
+            background: rgba(255, 71, 87, 0.3);
+            border-color: rgba(255, 71, 87, 0.5);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .delete-single-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .entry-text {
+            line-height: 1.6;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="space-bg h-full min-h-full">
+   <div class="stars"></div>
+   <div class="floating-planet"></div>
+   <main class="container mx-auto px-4 py-8 h-full">
+    <div class="max-w-4xl mx-auto">
+     <h1 id="app-title" class="cosmic-title text-4xl md:text-6xl text-center mb-8">My Space Mood Journal</h1>
+     <div class="journal-container rounded-2xl p-6 md:p-8 mb-8">
+      <div class="mb-6"><label for="mood-input" class="block text-lg font-semibold text-white mb-3" style="font-family: 'Orbitron', sans-serif;"> Share your thoughts with the universe... </label> <textarea id="mood-input" class="cosmic-textarea w-full h-32 p-4 rounded-xl resize-none" placeholder="Share your thoughts with the universe..."></textarea>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4"><button id="save-btn" class="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105" style="font-family: 'Orbitron', sans-serif;"> 🚀 Launch Thought </button> <button id="delete-all-btn" class="delete-btn py-3 px-6 rounded-xl"> 🕳️ <span id="delete-button-text">Clear All Thoughts</span> </button>
+      </div>
+     </div>
+     <div id="entries-container" class="space-y-4"><!-- Entries will be displayed here -->
+     </div>
+    </div>
+   </main>
+   <div id="blackhole-container" class="blackhole-container" style="display: none;">
+    <div class="blackhole"></div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            app_title: "My Space Mood Journal",
+            placeholder_text: "Share your thoughts with the universe...",
+            delete_button_text: "Clear All Thoughts"
+        };
+
+        let entries = [];
+
+        // Load entries from localStorage
+        function loadEntries() {
+            const saved = localStorage.getItem('spaceMoodEntries');
+            if (saved) {
+                entries = JSON.parse(saved);
+                displayEntries();
+            }
+        }
+
+        // Save entries to localStorage
+        function saveEntries() {
+            localStorage.setItem('spaceMoodEntries', JSON.stringify(entries));
+        }
+
+        // Display all entries
+        function displayEntries() {
+            const container = document.getElementById('entries-container');
+            container.innerHTML = '';
+            
+            entries.forEach((entry, index) => {
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'entry-item';
+                entryDiv.innerHTML = `
+                    <div class="entry-header">
+                        <div class="entry-timestamp">${new Date(entry.timestamp).toLocaleString('th-TH')}</div>
+                        <button class="delete-single-btn" onclick="deleteSingleEntry(${index})" title="ลบข้อความนี้">
+                            🗑️
+                        </button>
+                    </div>
+                    <div class="entry-text">${entry.text}</div>
+                `;
+                container.appendChild(entryDiv);
+            });
+        }
+
+        // Add new entry
+        function addEntry() {
+            const input = document.getElementById('mood-input');
+            const text = input.value.trim();
+            
+            if (text) {
+                const entry = {
+                    text: text,
+                    timestamp: Date.now()
+                };
+                
+                entries.unshift(entry); // Add to beginning
+                saveEntries();
+                displayEntries();
+                input.value = '';
+                
+                // Add a little space effect
+                input.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    input.style.transform = 'scale(1)';
+                }, 150);
+            }
+        }
+
+        // Create smoke particles
+        function createSmoke() {
+            const container = document.getElementById('blackhole-container');
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const smoke = document.createElement('div');
+                    smoke.className = 'smoke';
+                    smoke.style.left = Math.random() * 200 + 'px';
+                    smoke.style.top = Math.random() * 200 + 'px';
+                    smoke.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(smoke);
+                    
+                    setTimeout(() => {
+                        smoke.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+
+        // Create mini smoke particles for single entry
+        function createMiniSmoke(container) {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const smoke = document.createElement('div');
+                    smoke.className = 'smoke';
+                    smoke.style.left = Math.random() * 60 + 'px';
+                    smoke.style.top = Math.random() * 60 + 'px';
+                    smoke.style.animationDelay = Math.random() * 1 + 's';
+                    smoke.style.animationDuration = '2s';
+                    container.appendChild(smoke);
+                    
+                    setTimeout(() => {
+                        smoke.remove();
+                    }, 2000);
+                }, i * 50);
+            }
+        }
+
+        // Delete single entry with mini blackhole effect
+        function deleteSingleEntry(index) {
+            if (index < 0 || index >= entries.length) return;
+            
+            const entryElement = document.querySelectorAll('.entry-item')[index];
+            if (!entryElement) return;
+            
+            // Create mini blackhole container
+            const miniBlackholeContainer = document.createElement('div');
+            miniBlackholeContainer.style.cssText = `
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 60px;
+                height: 60px;
+                z-index: 10;
+                pointer-events: none;
+            `;
+            
+            // Create mini blackhole effect
+            const miniBlackhole = document.createElement('div');
+            miniBlackhole.style.cssText = `
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                background: radial-gradient(circle, transparent 25%, #000 30%, #1a1a1a 45%, #000 75%);
+                animation: blackhole-spin 1.5s linear infinite;
+                position: relative;
+                box-shadow: 
+                    0 0 20px rgba(0, 0, 0, 0.8),
+                    inset 0 0 20px rgba(255, 255, 255, 0.1);
+            `;
+            
+            // Add spinning ring effect
+            const ring = document.createElement('div');
+            ring.style.cssText = `
+                position: absolute;
+                top: -8px;
+                left: -8px;
+                right: -8px;
+                bottom: -8px;
+                border-radius: 50%;
+                background: conic-gradient(from 0deg, transparent, rgba(255, 100, 100, 0.4), transparent, rgba(100, 100, 255, 0.4), transparent);
+                animation: blackhole-spin 0.8s linear infinite reverse;
+            `;
+            
+            miniBlackhole.appendChild(ring);
+            miniBlackholeContainer.appendChild(miniBlackhole);
+            
+            entryElement.style.position = 'relative';
+            entryElement.appendChild(miniBlackholeContainer);
+            
+            // Create mini smoke effect
+            createMiniSmoke(miniBlackholeContainer);
+            
+            // Add sucking animation
+            entryElement.classList.add('text-sucked');
+            
+            // Remove entry after animation
+            setTimeout(() => {
+                entries.splice(index, 1);
+                saveEntries();
+                displayEntries();
+            }, 1500);
+        }
+
+        // Delete all entries with blackhole effect
+        function deleteAllEntries() {
+            if (entries.length === 0) return;
+            
+            const blackholeContainer = document.getElementById('blackhole-container');
+            const entriesContainer = document.getElementById('entries-container');
+            
+            // Show blackhole
+            blackholeContainer.style.display = 'block';
+            
+            // Create smoke effect
+            createSmoke();
+            
+            // Add sucking animation to all entries
+            const entryElements = entriesContainer.querySelectorAll('.entry-item');
+            entryElements.forEach((entry, index) => {
+                setTimeout(() => {
+                    entry.classList.add('text-sucked');
+                }, index * 200);
+            });
+            
+            // Clear entries after animation
+            setTimeout(() => {
+                entries = [];
+                saveEntries();
+                displayEntries();
+                
+                // Hide blackhole
+                blackholeContainer.classList.add('fade-out');
+                setTimeout(() => {
+                    blackholeContainer.style.display = 'none';
+                    blackholeContainer.classList.remove('fade-out');
+                }, 500);
+            }, 2500);
+        }
+
+        // Event listeners
+        document.getElementById('save-btn').addEventListener('click', addEntry);
+        document.getElementById('delete-all-btn').addEventListener('click', deleteAllEntries);
+        
+        document.getElementById('mood-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                addEntry();
+            }
+        });
+
+        // Element SDK implementation
+        async function onConfigChange(config) {
+            const appTitle = document.getElementById('app-title');
+            const placeholderElements = document.querySelectorAll('#mood-input');
+            const deleteButtonText = document.getElementById('delete-button-text');
+            const label = document.querySelector('label[for="mood-input"]');
+            
+            if (appTitle) {
+                appTitle.textContent = config.app_title || defaultConfig.app_title;
+            }
+            
+            placeholderElements.forEach(element => {
+                element.placeholder = config.placeholder_text || defaultConfig.placeholder_text;
+            });
+            
+            if (label) {
+                label.textContent = config.placeholder_text || defaultConfig.placeholder_text;
+            }
+            
+            if (deleteButtonText) {
+                deleteButtonText.textContent = config.delete_button_text || defaultConfig.delete_button_text;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["app_title", config.app_title || defaultConfig.app_title],
+                ["placeholder_text", config.placeholder_text || defaultConfig.placeholder_text],
+                ["delete_button_text", config.delete_button_text || defaultConfig.delete_button_text]
+            ]);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEntries();
+            
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99626c54c2b645ab',t:'MTc2MTczODI5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
